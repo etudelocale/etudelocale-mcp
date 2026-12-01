@@ -1,6 +1,6 @@
 # Étude Locale MCP server
 
-Public, free and read only MCP server with data on local shops in metropolitan France. It gives AI assistants such as ChatGPT, Claude and Vibe by Mistral the catchment area of an address, the number of businesses in a city and the sale prices of businesses, from French public data (Insee, IGN, BODACC).
+Public, free and read only MCP server with data on local shops in metropolitan France. It gives AI assistants such as ChatGPT, Claude and Vibe by Mistral the catchment area of an address, a side by side comparison of several addresses, the number of businesses in a city, the sale prices of businesses and the list of covered trades, from French public data (Insee, IGN, BODACC).
 
 - Server URL `https://etudelocale.fr/mcp`, Streamable HTTP, no authentication, no account
 - Official MCP Registry entry `fr.etudelocale/etudelocale`
@@ -61,8 +61,10 @@ For clients that use the `mcpServers` format
 | Tool | What it returns | Arguments |
 |---|---|---|
 | `apercu_adresse` | Areas reachable in 5, 10 or 15 minutes on foot and by car (IGN routing), competing businesses of the chosen trade (Insee Sirene), residents, households and median standard of living (Insee 200 m grid), openings and closures over twelve months, comparison with the municipality and a link to the map | `adresse` (number, street and municipality or postcode), `metier`, `minutes` (5, 10 or 15, default 10) |
+| `comparer_adresses` | The same figures for two to four addresses side by side, with residents per competitor and a ranking of competition on foot, plus a link to each map | `adresses` (2 to 4 addresses), `metier`, `minutes` (5, 10 or 15, default 10) |
 | `chiffres_ville` | For the 100 largest cities, active businesses of a trade, density per 10,000 residents compared with similar cities and with France, openings and closures, age of businesses and rank | `metier`, `ville` |
 | `prix_fonds_de_commerce` | Median sale price, quartiles, number of sales and price brackets of businesses over five years from the BODACC, by department and for France, with sales by court appointed liquidators shown apart | `metier`, `departement` (optional) |
+| `activites_couvertes` | The covered trades with their identifier, scope (NAF code) and number of active businesses in France, and the trade that matches an everyday word such as pizzeria or barber | `recherche` (optional) |
 
 All tools are read only, answer in French and cite their sources and dates.
 
@@ -73,6 +75,8 @@ Trades (`metier`) are `boulangerie`, `restaurant`, `restauration-rapide`, `salon
 - I want to open a bakery at 12 rue Saint-Aubin in Angers. What does the 10 minute catchment area look like?
 - How many hair salons are there in Lyon?
 - What is the usual sale price of a restaurant business in the Rhône?
+- For a bakery, is 12 rue Saint-Aubin in Angers or 20 rue de la République in Lyon the less crowded spot?
+- Which trade covers a pizzeria?
 
 ## Data sources
 
@@ -101,7 +105,7 @@ contact@etudelocale.fr or [etudelocale.fr/contact](https://etudelocale.fr/contac
 
 ## En français
 
-Étude Locale propose un serveur MCP public et gratuit, à l'adresse https://etudelocale.fr/mcp. Il donne aux assistants conversationnels la zone de chalandise d'une adresse, le nombre de commerces d'une ville et le prix des fonds de commerce, d'après les données publiques de l'Insee, de l'IGN et du BODACC. Le mode d'emploi détaillé se trouve sur [etudelocale.fr/assistants-ia](https://etudelocale.fr/assistants-ia/).
+Étude Locale propose un serveur MCP public et gratuit, à l'adresse https://etudelocale.fr/mcp. Il donne aux assistants conversationnels la zone de chalandise d'une adresse, la comparaison de plusieurs adresses, le nombre de commerces d'une ville, le prix des fonds de commerce et la liste des activités couvertes, d'après les données publiques de l'Insee, de l'IGN et du BODACC. Le mode d'emploi détaillé se trouve sur [etudelocale.fr/assistants-ia](https://etudelocale.fr/assistants-ia/).
 
 ---
 
