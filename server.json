@@ -1,0 +1,23 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "fr.etudelocale/etudelocale",
+    "title": "Étude Locale",
+    "description": "Commerces de proximité en France. Concurrents d’une adresse, chiffres par ville, prix des fonds",
+    "version": "1.0.2",
+    "websiteUrl": "https://etudelocale.fr/assistants-ia/",
+    "icons": [
+        {
+            "src": "https://etudelocale.fr/assets/img/logo-512.png",
+            "mimeType": "image/png",
+            "sizes": [
+                "512x512"
+            ]
+        }
+    ],
+    "remotes": [
+        {
+            "type": "streamable-http",
+            "url": "https://etudelocale.fr/mcp"
+        }
+    ]
+}
