@@ -2,8 +2,8 @@
     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
     "name": "fr.etudelocale/etudelocale",
     "title": "Étude Locale",
-    "description": "Commerces de proximité en France. Concurrents d’une adresse, chiffres par ville, prix des fonds",
-    "version": "1.1.1",
+    "description": "Commerces de proximité en France. Concurrents, carte isochrone, chiffres par ville, prix des fonds",
+    "version": "1.2.0",
     "websiteUrl": "https://etudelocale.fr/assistants-ia/",
     "repository": {
         "url": "https://github.com/etudelocale/etudelocale-mcp",

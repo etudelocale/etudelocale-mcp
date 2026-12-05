@@ -60,10 +60,11 @@ For clients that use the `mcpServers` format
 
 | Tool | What it returns | Arguments |
 |---|---|---|
-| `apercu_adresse` | Areas reachable in 5, 10 or 15 minutes on foot and by car (IGN routing), competing businesses of the chosen trade (Insee Sirene), residents, households and median standard of living (Insee 200 m grid), openings and closures over twelve months, comparison with the municipality and a link to the map | `adresse` (number, street and municipality or postcode), `metier`, `minutes` (5, 10 or 15, default 10) |
+| `apercu_adresse` | Areas reachable in 5, 10 or 15 minutes on foot (street by street on the IGN network) and by car (IGN isochrone service), competing businesses of the chosen trade (Insee Sirene), residents, households and median standard of living (Insee 200 m grid), openings and closures over twelve months, comparison with the municipality and a link to the map | `adresse` (number, street and municipality or postcode), `metier`, `minutes` (5, 10 or 15, default 10) |
 | `comparer_adresses` | The same figures for two to four addresses side by side, with residents per competitor and a ranking of competition on foot, plus a link to each map | `adresses` (2 to 4 addresses), `metier`, `minutes` (5, 10 or 15, default 10) |
 | `chiffres_ville` | For the 100 largest cities, active businesses of a trade, density per 10,000 residents compared with similar cities and with France, openings and closures, age of businesses and rank | `metier`, `ville` |
 | `prix_fonds_de_commerce` | Median sale price, quartiles, number of sales and price brackets of businesses over five years from the BODACC, by department and for France, with sales by court appointed liquidators shown apart | `metier`, `departement` (optional) |
+| `carte_isochrone` | Areas reachable from an address in 1 to 60 minutes on foot (street by street, IGN BD TOPO), by bike (OpenStreetMap ways, slopes included), by public transport (official timetables, a Tuesday outside school holidays) and by car (IGN isochrone service), with residents, households, standard of living, area and farthest point of each, plus a link to the same map on etudelocale.fr. No trade, no competitors | `adresse`, `modes` (`pied`, `velo`, `transports`, `voiture`, default `pied`), `minutes` (1 to 60, up to four, default 10), `sens` (`depart` or `arrivee`, optional), `heure` (public transport departure, optional) |
 | `activites_couvertes` | The covered trades with their identifier, scope (NAF code) and number of active businesses in France, and the trade that matches an everyday word such as pizzeria or barber | `recherche` (optional) |
 
 All tools are read only, answer in French and cite their sources and dates.
@@ -77,15 +78,19 @@ Trades (`metier`) are `boulangerie`, `restaurant`, `restauration-rapide`, `salon
 - What is the usual sale price of a restaurant business in the Rhône?
 - For a bakery, is 12 rue Saint-Aubin in Angers or 20 rue de la République in Lyon the less crowded spot?
 - Which trade covers a pizzeria?
+- How many people live within 20 minutes by bike of 12 rue Saint-Aubin in Angers?
 
 ## Data sources
 
 - Insee, Base Sirene and the geolocation of Sirene establishments
 - Insee, Filosofi gridded data in 200 metre squares
+- IGN, BD TOPO road network (walking areas, street by street) and BD ALTI elevation (bike slopes)
 - IGN Géoplateforme, isochrone and geocoding services
+- OpenStreetMap ways open to bicycles, © OpenStreetMap contributors (ODbL)
+- Public transport timetables published by the networks on transport.data.gouv.fr
 - BODACC, published sales of businesses
 
-These public datasets are published under the Licence Ouverte 2.0 (Etalab).
+These public datasets are published under the Licence Ouverte 2.0 (Etalab), except OpenStreetMap data (ODbL) and some timetables (ODbL or Licence Mobilités).
 
 ## Limits
 
@@ -93,7 +98,7 @@ These public datasets are published under the Licence Ouverte 2.0 (Etalab).
 - City figures cover the 100 largest cities. Elsewhere, use the catchment area of an address.
 - Competitors are counted, never named, and no contact details are returned.
 - When an address is ambiguous or outside metropolitan France, the server lists the possible addresses or declines instead of guessing.
-- Address lookups are limited per IP address and per day.
+- Address lookups and isochrone maps are limited per IP address and per day.
 
 ## Privacy
 
